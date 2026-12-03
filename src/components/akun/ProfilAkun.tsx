@@ -50,7 +50,7 @@ export function ProfilAkun({ akun, onUbah }: { akun: ProfilPublik; onUbah: (u: P
         <div>
           <label htmlFor="pUser">Username</label>
           <input id="pUser" className="w-full" autoCapitalize="none" spellCheck={false} maxLength={20} pattern="[A-Za-z0-9._]{3,20}"
-            title="3-20 karakter: huruf, angka, titik, atau garis bawah" placeholder="mis. nadia.wangi" value={username} onChange={(e) => setUsername(e.target.value)} />
+            title="3-20 karakter: huruf, angka, titik, atau garis bawah" placeholder="Masukkan username" value={username} onChange={(e) => setUsername(e.target.value)} />
         </div>
         <div>
           <label htmlFor="pTel">Nomor WhatsApp</label>
