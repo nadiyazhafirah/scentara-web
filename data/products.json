@@ -1,0 +1,340 @@
+[
+  {
+    "id": "senja-jakarta",
+    "nama": "Lembayung",
+    "keluarga": "Oriental / Amber",
+    "gender": "unisex",
+    "deskripsi": "Hangat dan elegan seperti langit oranye di atas gedung kota.",
+    "notes": {
+      "top": [
+        "Jeruk Mandarin",
+        "Saffron"
+      ],
+      "heart": [
+        "Mawar",
+        "Kayu Manis"
+      ],
+      "base": [
+        "Amber",
+        "Vanila",
+        "Oud"
+      ]
+    },
+    "konsentrasi": "edp",
+    "botol": {
+      "bentuk": "oval-kristal",
+      "warna": "#e8a15c"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 89000
+      },
+      {
+        "ukuran": 50,
+        "harga": 139000
+      },
+      {
+        "ukuran": 100,
+        "harga": 239000
+      }
+    ],
+    "terlaris": true,
+    "baru": false
+  },
+  {
+    "id": "hujan-bulan-juni",
+    "nama": "Rinai",
+    "keluarga": "Earthy Aquatic",
+    "gender": "unisex",
+    "deskripsi": "Aroma tanah basah dan daun hijau setelah gerimis sore.",
+    "notes": {
+      "top": [
+        "Ozonic",
+        "Daun Hijau"
+      ],
+      "heart": [
+        "Petrichor",
+        "Lily"
+      ],
+      "base": [
+        "Vetiver",
+        "Musk Putih"
+      ]
+    },
+    "konsentrasi": "edt",
+    "botol": {
+      "bentuk": "ramping-kotak",
+      "warna": "#8fb8c9"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 79000
+      },
+      {
+        "ukuran": 50,
+        "harga": 125000
+      },
+      {
+        "ukuran": 100,
+        "harga": 215000
+      }
+    ],
+    "terlaris": false,
+    "baru": false
+  },
+  {
+    "id": "melati-kampung",
+    "nama": "Sekar Arum",
+    "keluarga": "Floral",
+    "gender": "wanita",
+    "deskripsi": "Melati sambac segar yang lembut, manis, dan bersih.",
+    "notes": {
+      "top": [
+        "Pir",
+        "Bergamot"
+      ],
+      "heart": [
+        "Melati Sambac",
+        "Cempaka"
+      ],
+      "base": [
+        "Cendana",
+        "Musk"
+      ]
+    },
+    "konsentrasi": "edp",
+    "botol": {
+      "bentuk": "bulat-pipih",
+      "warna": "#f3e6c4"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 99000
+      },
+      {
+        "ukuran": 50,
+        "harga": 155000
+      },
+      {
+        "ukuran": 100,
+        "harga": 265000
+      }
+    ],
+    "terlaris": true,
+    "baru": false
+  },
+  {
+    "id": "kopi-pagi",
+    "nama": "Arunika",
+    "keluarga": "Gourmand",
+    "gender": "unisex",
+    "deskripsi": "Kopi arabika baru diseduh dengan sentuhan vanila.",
+    "notes": {
+      "top": [
+        "Kapulaga",
+        "Jeruk"
+      ],
+      "heart": [
+        "Kopi Arabika",
+        "Kayu Manis"
+      ],
+      "base": [
+        "Vanila",
+        "Tonka Bean"
+      ]
+    },
+    "konsentrasi": "edp",
+    "botol": {
+      "bentuk": "kotak-lebar",
+      "warna": "#7a5236"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 95000
+      },
+      {
+        "ukuran": 50,
+        "harga": 149000
+      },
+      {
+        "ukuran": 100,
+        "harga": 255000
+      }
+    ],
+    "terlaris": true,
+    "baru": false
+  },
+  {
+    "id": "ombak-biru",
+    "nama": "Samudra",
+    "keluarga": "Aquatic",
+    "gender": "pria",
+    "deskripsi": "Segar seperti angin laut di pantai Lombok.",
+    "notes": {
+      "top": [
+        "Sea Salt",
+        "Lemon"
+      ],
+      "heart": [
+        "Lavender",
+        "Rosemary"
+      ],
+      "base": [
+        "Ambergris",
+        "Driftwood"
+      ]
+    },
+    "konsentrasi": "edt",
+    "botol": {
+      "bentuk": "persegi-tinggi",
+      "warna": "#5b8fd6"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 85000
+      },
+      {
+        "ukuran": 50,
+        "harga": 135000
+      },
+      {
+        "ukuran": 100,
+        "harga": 229000
+      }
+    ],
+    "terlaris": false,
+    "baru": true
+  },
+  {
+    "id": "rimba-raya",
+    "nama": "Wana Sunyi",
+    "keluarga": "Woody",
+    "gender": "pria",
+    "deskripsi": "Hutan pinus berkabut, tenang dan maskulin.",
+    "notes": {
+      "top": [
+        "Pinus",
+        "Juniper"
+      ],
+      "heart": [
+        "Cemara",
+        "Teh Hitam"
+      ],
+      "base": [
+        "Cedarwood",
+        "Moss",
+        "Vetiver"
+      ]
+    },
+    "konsentrasi": "extrait",
+    "botol": {
+      "bentuk": "silinder-pendek",
+      "warna": "#4e6b4a"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 129000
+      },
+      {
+        "ukuran": 50,
+        "harga": 199000
+      },
+      {
+        "ukuran": 100,
+        "harga": 339000
+      }
+    ],
+    "terlaris": false,
+    "baru": true
+  },
+  {
+    "id": "manis-madu",
+    "nama": "Asmaraloka",
+    "keluarga": "Gourmand Floral",
+    "gender": "wanita",
+    "deskripsi": "Ceria dan manis, cocok untuk hari santai.",
+    "notes": {
+      "top": [
+        "Stroberi",
+        "Mandarin"
+      ],
+      "heart": [
+        "Praline",
+        "Heliotrope"
+      ],
+      "base": [
+        "Vanila",
+        "Karamel"
+      ]
+    },
+    "konsentrasi": "edt",
+    "botol": {
+      "bentuk": "silinder-bola",
+      "warna": "#f2a7b8"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 79000
+      },
+      {
+        "ukuran": 50,
+        "harga": 125000
+      },
+      {
+        "ukuran": 100,
+        "harga": 215000
+      }
+    ],
+    "terlaris": false,
+    "baru": true
+  },
+  {
+    "id": "teduh-jiwa",
+    "nama": "Nirmala",
+    "keluarga": "Aromatic",
+    "gender": "unisex",
+    "deskripsi": "Lavender dan teh putih yang menenangkan pikiran.",
+    "notes": {
+      "top": [
+        "Lavender",
+        "Bergamot"
+      ],
+      "heart": [
+        "Chamomile",
+        "Teh Putih"
+      ],
+      "base": [
+        "Cendana",
+        "Musk Lembut"
+      ]
+    },
+    "konsentrasi": "edc",
+    "botol": {
+      "bentuk": "bahu-kerucut",
+      "warna": "#b9a7d9"
+    },
+    "varian": [
+      {
+        "ukuran": 30,
+        "harga": 69000
+      },
+      {
+        "ukuran": 50,
+        "harga": 109000
+      },
+      {
+        "ukuran": 100,
+        "harga": 189000
+      }
+    ],
+    "terlaris": false,
+    "baru": true
+  }
+]

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Rahasia & data lokal (mode tanpa Supabase)
+.env
+.env.local
+data/*.json
+!data/products.json
+data/.rahasia-sesi
+data/berkas/

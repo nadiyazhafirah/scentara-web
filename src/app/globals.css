@@ -1,0 +1,193 @@
+/* Tema Scentara (Tailwind CSS v4): lavender-pink pastel, kartu kaca, tombol kapsul hitam.
+   Warna & font didaftarkan di @theme sehingga bisa dipakai sebagai kelas Tailwind,
+   mis. bg-panel, text-redup, border-garis, font-serif, shadow-lembut, rounded-kartu. */
+@import "tailwindcss";
+@import "./atelier.css";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  --color-tinta: #1c1c1e;
+  --color-redup: #887f93;
+  --color-garis: #ebe2f3;
+  --color-panel: #f4eefb;
+  --color-lembut: #f2eaf8;
+  --color-blush: #ecdff7;
+  --color-ungu: #9a6fc8;
+  --color-bintang: #f2b01e;
+  --color-ok: #2f7a4f;
+  --color-bahaya: #9b2c2c;
+  --color-wa: #25d366;
+
+  --radius-kartu: 22px;
+  --shadow-lembut: 0 10px 30px rgba(90, 60, 130, 0.08);
+  --shadow-angkat: 0 18px 40px rgba(90, 60, 130, 0.14);
+
+  --animate-turun: turun 0.6s ease both;
+  --animate-naik: naik 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-muncul-foto: munculFoto 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  --animate-melayang: melayang 7s ease-in-out 1.3s infinite;
+  --animate-denyut: denyut 0.5s ease;
+  --animate-putar: spin 0.8s linear infinite;
+
+  @keyframes turun { from { opacity: 0; transform: translateY(-14px); } }
+  @keyframes naik { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes munculFoto { from { opacity: 0; transform: scale(0.94) translateY(20px); } }
+  @keyframes melayang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes denyut { 50% { transform: scale(1.35); } }
+  @keyframes kilauTeks { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  @keyframes jatuh {
+    0% { transform: translate(0, -40px) rotate(0deg) rotateX(0deg); opacity: 0; }
+    10% { opacity: 0.85; }
+    50% { transform: translate(var(--geser), 50vh) rotate(200deg) rotateX(140deg); }
+    90% { opacity: 0.75; }
+    100% { transform: translate(calc(var(--geser) * -0.4), 105vh) rotate(420deg) rotateX(300deg); opacity: 0; }
+  }
+}
+
+/* ---------- Dasar ---------- */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply font-sans text-[15px] leading-[1.55] text-tinta;
+    min-height: 100vh;
+    background: #fbf8fc linear-gradient(180deg, #ddd0f4 0px, #e4dafb 420px, #f6e7fa 820px, #fcf3fb 1250px, #fbf9fc 100%) no-repeat;
+  }
+  h1, h2, h3 { @apply font-semibold leading-tight tracking-tight text-balance; }
+  h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); }
+  h2 { font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+  h3 { @apply text-lg; }
+  a { color: inherit; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-tinta; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  select, textarea {
+    @apply w-full rounded-xl border border-garis bg-white px-3 py-2.5 text-tinta;
+  }
+  input[type="file"] { @apply w-full rounded-xl border border-garis bg-white p-2 text-sm; }
+  input[type="color"] { @apply h-11 w-full cursor-pointer rounded-xl border border-garis bg-white p-1; }
+  textarea { @apply min-h-32 resize-y; }
+  label { @apply mb-1.5 block text-sm font-semibold; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-wait; }
+}
+
+/* ---------- Komponen yang sering dipakai ---------- */
+@layer components {
+  /* Lebar penuh layar, dengan jarak tepi yang ikut membesar di layar lebar */
+  .wrap { @apply w-full px-4 md:px-8 xl:px-12 2xl:px-16; }
+
+  /* Tombol kapsul hitam; varian: btn-ghost (garis), btn-kecil, btn-besar, btn-bahaya, btn-wa */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-tinta bg-tinta px-[26px] py-[13px]
+      font-medium text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_rgba(40,20,60,0.18)]
+      disabled:translate-y-0 disabled:opacity-55 disabled:shadow-none;
+  }
+  .btn-ghost { @apply bg-transparent text-tinta hover:bg-white/60; }
+  .btn-kecil { @apply px-3.5 py-[7px] text-sm; }
+  .btn-besar { @apply rounded-full px-7 py-3.5 text-base; }
+  .btn-bahaya { @apply border-[#e7c4c4] text-bahaya; }
+  .btn-bahaya[data-yakin="1"] { @apply border-bahaya bg-bahaya text-white; }
+  .btn-wa { @apply border-wa bg-wa text-white; }
+
+  .bulat-hitam { @apply inline-grid size-8 flex-none place-items-center rounded-full bg-tinta text-white transition-transform duration-150; }
+  .pill-garis { @apply rounded-full border-[1.5px] border-tinta px-3.5 py-1 text-xs font-medium; }
+
+  .panel { @apply min-w-0 rounded-kartu bg-white p-[22px] shadow-lembut; }
+  .kaca { @apply border border-white/75 bg-white/60 shadow-lembut backdrop-blur-lg backdrop-saturate-[1.2]; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-garis bg-white px-3.5 py-[7px] text-sm text-redup transition;
+  }
+  .chip-tinta { @apply text-tinta; }
+  .chip[aria-pressed="true"], .chip[data-on="true"] { @apply border-tinta bg-tinta text-white; }
+
+  .tag { @apply inline-block rounded-md bg-lembut px-2 py-px text-xs font-semibold text-tinta; }
+  .hint { @apply text-[0.84rem] font-normal text-redup; }
+  .meta { @apply text-xs tracking-[0.06em] text-redup uppercase; }
+  .eyebrow { @apply block text-xs font-medium tracking-[0.2em] text-redup uppercase; }
+  .form-err { @apply min-h-[1.2em] text-sm text-[#b3261e]; }
+  .dot { @apply inline-block size-3.5 flex-none rounded-full border border-black/10 align-[-2px]; }
+  .spinner { @apply inline-block size-4 animate-putar rounded-full border-2 border-white/50 border-t-white; }
+  .empty { @apply col-span-full py-10 text-center text-redup; }
+
+  /* Label status pesanan & pembayaran */
+  .status { @apply rounded-full bg-lembut px-2.5 py-1 text-xs font-semibold whitespace-nowrap; }
+  .st-wait { @apply bg-[#fff1d6] text-[#8a5a00]; }
+  .st-ok { @apply bg-[#e3eefc] text-[#1d4f91]; }
+  .st-proc { @apply bg-[#f1e6fb] text-[#6b3a99]; }
+  .st-ship { @apply bg-[#dff3f1] text-[#146c63]; }
+  .st-done { @apply bg-[#e2f3e7] text-ok; }
+  .st-cancel { @apply bg-[#f4e2e2] text-bahaya; }
+
+  /* Huruf miring berkilau di judul */
+  .teks-kilau {
+    @apply font-serif font-medium italic;
+    background: linear-gradient(100deg, var(--color-tinta) 30%, var(--color-ungu) 50%, var(--color-tinta) 70%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: kilauTeks 6s ease-in-out 1s infinite;
+  }
+
+  /* Baris kartu yang digeser ke samping */
+  .hscroll {
+    @apply grid snap-x snap-mandatory auto-cols-[minmax(160px,calc((100%-64px)/5))] grid-flow-col gap-4 overflow-x-auto px-1 pt-1 pb-[18px];
+    scrollbar-width: none;
+  }
+  /* Layar lebar: kartu tidak terlalu besar */
+  @media (min-width: 1280px) { .hscroll { grid-auto-columns: minmax(160px, calc((100% - 80px) / 6)); } }
+  @media (min-width: 1600px) { .hscroll { grid-auto-columns: minmax(160px, calc((100% - 96px) / 7)); } }
+  /* Baris yang berdampingan (Terlaris & Baru Datang): 3-4 kartu per baris */
+  @media (min-width: 1280px) { .hscroll.hscroll-setengah { grid-auto-columns: calc((100% - 32px) / 3); } }
+  @media (min-width: 1700px) { .hscroll.hscroll-setengah { grid-auto-columns: calc((100% - 48px) / 4); } }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll > * { @apply snap-start; }
+
+  /* Gambar botol: 2D dulu (diberi ruang), lalu render 3D */
+  .botol-img { @apply block size-full object-contain; }
+  .botol-img:not([data-nyata]) { @apply p-[10%]; }
+
+  /* Kelopak bunga jatuh di hero */
+  .kelopak {
+    position: absolute; top: -40px; left: var(--x); width: var(--w); height: calc(var(--w) * 1.25);
+    border-radius: 80% 10% 80% 10%;
+    background: radial-gradient(120% 90% at 20% 15%, #fff 0%, var(--c1) 45%, var(--c2) 100%);
+    opacity: 0.8; box-shadow: inset -2px -3px 6px rgba(150, 60, 110, 0.18); filter: blur(var(--blur, 0px));
+    animation: jatuh var(--durasi) linear var(--tunda) infinite;
+  }
+
+  /* Penggeser kadar bahan memakai warna bahan */
+  .rentang { @apply w-full border-0 bg-transparent p-0; accent-color: var(--warna, var(--color-tinta)); }
+}
+
+/* ---------- Animasi muncul saat digulir ----------
+   Elemen dengan atribut data-muncul naik perlahan saat masuk layar.
+   Murni CSS (scroll-driven animation), jadi tidak mengubah HTML buatan React.
+   Browser yang belum mendukung cukup menampilkan elemen tanpa animasi. */
+@keyframes munculGulir { from { opacity: 0; transform: translateY(26px); } }
+@supports (animation-timeline: view()) {
+  [data-muncul] { animation: munculGulir linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .hscroll [data-muncul] { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .kelopak { display: none; }
+  .teks-kilau { background: none; color: inherit; }
+}
+
+/* Kotak cerita AI Scent Sommelier: kertas gading, huruf serif yang tenang */
+textarea.kotak-cerita {
+  min-height: 176px; resize: vertical; border-radius: 16px; border: 1px solid #ebe7dc; background: #fdfcf7;
+  padding: 18px 22px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.22rem; line-height: 1.7; color: #2b2a33;
+  transition: border-color .2s, box-shadow .2s;
+}
+textarea.kotak-cerita::placeholder { color: #8e8b95; opacity: 1; }
+textarea.kotak-cerita:focus { outline: none; border-color: #d8c28f; box-shadow: 0 0 0 4px rgba(201, 162, 74, .12); background: #fffefa; }
+
+@media (max-width: 640px) { textarea.kotak-cerita { min-height: 230px; font-size: 1.15rem; padding: 16px 18px; } }
+
+/* Jendela modal (mis. Masuk untuk memesan) */
+@keyframes modalMuncul { from { opacity: 0; } }
