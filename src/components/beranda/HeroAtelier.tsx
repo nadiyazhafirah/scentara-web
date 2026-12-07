@@ -10,6 +10,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { deskripsiBahan } from "@/lib/shared/kamus-bahan";
 import { warnaKata } from "@/lib/shared/warna";
 import { IKON_AROMA } from "./ikon-aroma";
 
@@ -122,6 +123,8 @@ export function HeroAtelier() {
   const panggung = useRef<HTMLDivElement>(null);
   const botol = useRef<HTMLDivElement>(null);
   const [dipilih, setDipilih] = useState<string[]>([]);
+  // Bahan yang sedang disorot/diketuk; keterangannya tampil di bawah baris bahan pada layar kecil
+  const [sorot, setSorot] = useState<string | null>(null);
   const [cerita, setCerita] = useState("");
   const [ceritaTenang, setCeritaTenang] = useState("");
   // Isi botol diperbarui terlambat sedikit supaya butiran sempat jatuh dulu
@@ -311,6 +314,8 @@ export function HeroAtelier() {
               "--x": `${(50 + 41 * Math.cos(r)).toFixed(1)}%`,
               "--y": `${(40 - 46 * Math.sin(r)).toFixed(1)}%`,
             } as CSSProperties;
+            // Keterangan aroma yang muncul saat kursor diarahkan ke butiran
+            const info = deskripsiBahan(nama);
             return (
               <button
                 key={id}
@@ -318,7 +323,18 @@ export function HeroAtelier() {
                 className="aroma-tetes"
                 style={gayaTetes}
                 aria-pressed={dipilih.includes(id)}
-                onClick={(e) => pilih(id, e.currentTarget)}
+                aria-describedby={info ? `info-${id}` : undefined}
+                onClick={(e) => {
+                  setSorot(id);
+                  pilih(id, e.currentTarget);
+                }}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setSorot(id)}
+                onPointerLeave={(e) =>
+                  e.pointerType === "mouse" &&
+                  setSorot((s) => (s === id ? null : s))
+                }
+                onFocus={() => setSorot(id)}
+                onBlur={() => setSorot((s) => (s === id ? null : s))}
               >
                 {FOTO_AROMA.has(id) ? (
                   <i aria-hidden="true" className="foto">
@@ -339,10 +355,27 @@ export function HeroAtelier() {
                   />
                 )}
                 <span>{nama}</span>
+                {info && (
+                  <small id={`info-${id}`} role="tooltip" className="aroma-info">
+                    <b>{nama}</b>
+                    {info}
+                  </small>
+                )}
               </button>
             );
           })}
         </div>
+        {/* Versi layar kecil: tooltip di baris yang bisa digeser akan terpotong, jadi keterangan tampil di sini */}
+        <p className="aroma-info-hp" aria-hidden="true">
+          {sorot ? (
+            <>
+              <b>{PALET.find((p) => p[0] === sorot)![1]}</b>{" "}
+              {deskripsiBahan(PALET.find((p) => p[0] === sorot)![1])}
+            </>
+          ) : (
+            <span className="hint">Ketuk aroma untuk melihat karakternya</span>
+          )}
+        </p>
       </div>
 
       <div className="hero3-racik">

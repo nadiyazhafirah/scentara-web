@@ -66,6 +66,35 @@
 .aroma-tetes:focus-visible { outline: none; } .aroma-tetes:focus-visible span { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
 @keyframes munculTetes3 { from { opacity: 0; transform: translate(-50%, -30%) scale(.6); } }
 
+/* Keterangan aroma saat kursor diarahkan ke butiran (atau difokus dengan keyboard) */
+.aroma-tetes .aroma-info { position: absolute; left: 50%; top: calc(100% + 8px); z-index: 5; width: max-content; max-width: 220px;
+  display: grid; gap: 2px; padding: 9px 12px; border-radius: 14px; text-align: left; font-size: .74rem; line-height: 1.45; font-weight: 400;
+  color: var(--color-tinta); background: rgba(255,255,255,.96); border: 1px solid color-mix(in srgb, var(--c) 35%, white);
+  box-shadow: 0 12px 28px rgba(90,60,130,.18); backdrop-filter: blur(10px); pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+.aroma-tetes .aroma-info::before { content: ""; position: absolute; left: 50%; top: -6px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg);
+  background: inherit; border-left: inherit; border-top: inherit; }
+.aroma-tetes .aroma-info b { font-weight: 600; font-size: .78rem; color: color-mix(in srgb, var(--c) 55%, var(--color-tinta)); }
+.aroma-tetes:focus-visible .aroma-info { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (hover: hover) { .aroma-tetes:hover .aroma-info { opacity: 1; visibility: visible; transform: translate(-50%, 0); } }
+.aroma-tetes:hover, .aroma-tetes:focus-visible { z-index: 6; }
+/* Keterangan di bawah baris bahan: hanya dipakai di layar kecil */
+.aroma-info-hp { display: none; }
+
+/* Halaman Racik: tooltip keterangan bahan (posisi fixed diatur dari JS supaya tidak terpotong tepi layar) */
+.tooltip-bahan { position: fixed; z-index: 60; width: max-content; max-width: min(240px, calc(100vw - 20px)); transform: translate(-50%, 0);
+  display: grid; gap: 1px; padding: 9px 12px; border-radius: 14px; text-align: left; font-size: .76rem; line-height: 1.45; pointer-events: none;
+  color: var(--color-tinta); background: rgba(255,255,255,.97); border: 1px solid color-mix(in srgb, var(--c) 40%, white);
+  box-shadow: 0 12px 28px rgba(90,60,130,.18); animation: munculTooltip .15s ease both; }
+.tooltip-bahan.di-atas { transform: translate(-50%, -100%); }
+.tooltip-bahan b { font-weight: 600; font-size: .8rem; color: color-mix(in srgb, var(--c) 55%, var(--color-tinta)); }
+.tooltip-bahan small { font-size: .66rem; letter-spacing: .04em; text-transform: uppercase; color: var(--color-redup); margin-bottom: 2px; }
+@keyframes munculTooltip { from { opacity: 0; } }
+/* Layar sentuh: keterangan bahan yang terakhir diketuk tampil di bawah daftar */
+.info-bahan-sentuh { display: none; margin: 0; font-size: .8rem; line-height: 1.45; color: var(--color-tinta); }
+.info-bahan-sentuh b { font-weight: 600; }
+@media (hover: none) { .info-bahan-sentuh { display: block; min-height: 2.9em; } }
+
 /* Butiran yang jatuh ke mulut botol */
 .tetes-jatuh { position: absolute; z-index: 4; width: 22px; height: 26px; pointer-events: none; transform: translate(-50%,-50%); filter: drop-shadow(0 4px 4px color-mix(in srgb, var(--c) 45%, transparent)); }
 .tetes-jatuh::before { content: ""; position: absolute; left: 2px; top: 7px; width: 18px; height: 18px; border-radius: 4% 50% 50% 50%; transform: rotate(45deg); opacity: .95;
@@ -102,6 +131,10 @@
   .aroma-tetes { position: relative; left: auto; top: auto; transform: none; flex: none; animation-name: munculTetesHp; }
   .aroma-tetes i { width: 42px; height: 42px; }
   .aroma-tetes i.foto { width: 48px; height: 48px; }
+  .aroma-tetes .aroma-info { display: none; }
+  .aroma-info-hp { display: block; max-width: 420px; min-height: 2.9em; margin: 2px auto 0; padding: 0 8px; font-size: .78rem; line-height: 1.45; color: var(--color-tinta); }
+  .aroma-info-hp b { font-weight: 600; }
+  .aroma-info-hp .hint { color: var(--color-redup); }
   @keyframes munculTetesHp { from { opacity: 0; transform: translateY(8px) scale(.7); } }
   .hero3-racik { margin-top: 4px; }
   .racik-pill { flex-wrap: wrap; border-radius: 24px; padding: 8px; }

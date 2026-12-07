@@ -1,7 +1,8 @@
 "use client";
 // Pilih bahan aroma (maks. 8) lalu atur kadarnya; total semua bahan maksimal 100%.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "@/lib/client/toast";
+import { deskripsiBahan } from "@/lib/shared/kamus-bahan";
 import { angkaMl, namaKadar } from "@/lib/shared/opsi";
 import type { Bahan, BahanDipilih, Lapisan } from "@/lib/shared/types";
 import { JUDUL_LAPISAN } from "./data-racik";
@@ -22,6 +23,33 @@ export function PilihBahan({ daftar, batas, pilihan, onUbah, bibit }: Props) {
   const info = (id: string) => daftar.find((x) => x.id === id);
   const sudahDiperingatkan = useRef(false);
   const [terbuka, setTerbuka] = useState<Partial<Record<Lapisan, boolean>>>({});
+  // Tooltip keterangan aroma (mouse & keyboard). Posisinya fixed di layar dan dijaga tidak keluar tepi.
+  const [sorot, setSorot] = useState<{ id: string; x: number; y: number; atas: boolean } | null>(null);
+  // Layar sentuh tidak punya hover: keterangan bahan yang terakhir diketuk tampil di bawah daftar
+  const [diketuk, setDiketuk] = useState<string | null>(null);
+
+  const tampilkan = (id: string, el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    const tepi = Math.min(130, window.innerWidth / 2);
+    const atas = r.top > 120;
+    setSorot({ id, x: Math.min(Math.max(r.left + r.width / 2, tepi), window.innerWidth - tepi), y: atas ? r.top - 8 : r.bottom + 8, atas });
+  };
+  const sembunyikan = (id: string) => setSorot((s) => (s?.id === id ? null : s));
+
+  // Tooltip fixed akan tertinggal saat halaman digulir, jadi tutup saja
+  useEffect(() => {
+    if (!sorot) return;
+    const tutup = () => setSorot(null);
+    window.addEventListener("scroll", tutup, { passive: true, capture: true });
+    window.addEventListener("resize", tutup);
+    return () => {
+      window.removeEventListener("scroll", tutup, { capture: true });
+      window.removeEventListener("resize", tutup);
+    };
+  }, [sorot]);
+
+  const bahanSorot = sorot && info(sorot.id);
+  const bahanDiketuk = diketuk ? info(diketuk) : undefined;
 
   const ketuk = (id: string) => {
     if (pilihan.some((b) => b.id === id)) return onUbah(pilihan.filter((b) => b.id !== id));
@@ -54,7 +82,13 @@ export function PilihBahan({ daftar, batas, pilihan, onUbah, bibit }: Props) {
               return <>{tampil.map((b) => {
               const on = pilihan.some((x) => x.id === b.id);
               return (
-                <button key={b.id} type="button" aria-pressed={on} onClick={() => ketuk(b.id)}
+                <button key={b.id} type="button" aria-pressed={on}
+                  aria-describedby={sorot?.id === b.id ? "tooltip-bahan" : undefined}
+                  onClick={() => { setDiketuk(b.id); ketuk(b.id); }}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && tampilkan(b.id, e.currentTarget)}
+                  onPointerLeave={(e) => e.pointerType === "mouse" && sembunyikan(b.id)}
+                  onFocus={(e) => e.currentTarget.matches(":focus-visible") && tampilkan(b.id, e.currentTarget)}
+                  onBlur={() => sembunyikan(b.id)}
                   className="chip chip-tinta py-1.5 pr-3 pl-2 text-[0.82rem] hover:-translate-y-px">
                   <span className={`dot ${on ? "ring-[1.5px] ring-white" : ""}`} style={{ background: b.warna }} />
                   {b.nama}
@@ -71,7 +105,23 @@ export function PilihBahan({ daftar, batas, pilihan, onUbah, bibit }: Props) {
             })()}
           </div>
         ))}
+        <p className="info-bahan-sentuh" aria-hidden="true">
+          {bahanDiketuk ? (
+            <><b>{bahanDiketuk.nama}</b> · {deskripsiBahan(bahanDiketuk.nama) ?? JUDUL_LAPISAN[bahanDiketuk.lapisan]}</>
+          ) : (
+            <span className="hint">Ketuk bahan untuk melihat karakter aromanya</span>
+          )}
+        </p>
       </div>
+
+      {sorot && bahanSorot && (
+        <div id="tooltip-bahan" role="tooltip" className={`tooltip-bahan ${sorot.atas ? "di-atas" : ""}`}
+          style={{ left: sorot.x, top: sorot.y, "--c": bahanSorot.warna } as React.CSSProperties}>
+          <b>{bahanSorot.nama}</b>
+          <small>{JUDUL_LAPISAN[bahanSorot.lapisan]}</small>
+          {deskripsiBahan(bahanSorot.nama) && <span>{deskripsiBahan(bahanSorot.nama)}</span>}
+        </div>
+      )}
 
       {pilihan.length ? (
         <div className="grid gap-2">
