@@ -1,6 +1,7 @@
 // Alat bantu untuk API route: error dengan kode HTTP, baca body JSON, dan penangkap error.
 import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
+import { ipDariHeader } from "./ip-klien";
 
 /** Error yang pesannya aman ditampilkan ke pengguna. */
 export class HttpError extends Error {
@@ -45,8 +46,7 @@ export function rute<P = Record<string, string>>(fn: (req: NextRequest, params: 
 }
 
 /** Alamat IP pengirim (untuk membatasi percobaan login). */
-export const ipDari = (req: Request) =>
-  req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "lokal";
+export const ipDari = (req: Request) => ipDariHeader(req.headers);
 
 // ---------- Pembersih input ----------
 export const teks = (v: unknown, max = 200) => String(v ?? "").trim().slice(0, max);
