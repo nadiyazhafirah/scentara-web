@@ -224,7 +224,6 @@ export function HeroAtelier() {
         <div ref={botol} className="botol-warna">
           <picture>
             <source srcSet="/img/hero-netral.webp" type="image/webp" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/img/hero-netral.jpg"
               width={1000}
@@ -235,9 +234,9 @@ export function HeroAtelier() {
           </picture>
           <span className="cairan-warna" aria-hidden="true" />
           <span className="cairan-warna cairan-cerah" aria-hidden="true" />
-          <picture className="botol-kosong" aria-hidden="true">
+          {/* Gambar dekoratif: alt kosong sudah menyembunyikannya dari pembaca layar */}
+          <picture className="botol-kosong">
             <source srcSet="/img/hero-kosong.webp" type="image/webp" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/img/hero-kosong.png"
               width={1000}

@@ -59,6 +59,7 @@ export function Racik({ opsi }: { opsi: Opsi }) {
     try {
       const k = JSON.parse(sessionStorage.getItem("aromakita-dari-kuis") ?? "null");
       if (!k) return;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- data khusus browser, baru bisa dibaca setelah hydration
       setCerita(k.cerita ?? "");
       setCara("bahan");
       setBahan((k.bahan ?? []).filter((b: BahanDipilih) => opsi.bahan.some((x) => x.id === b.id)).slice(0, 8));
@@ -76,6 +77,7 @@ export function Racik({ opsi }: { opsi: Opsi }) {
     const c = qs.get("cerita")?.slice(0, 2000) ?? "";
     const ids = (qs.get("bahan") ?? "").split(",").filter((id) => opsi.bahan.some((x) => x.id === id)).slice(0, 8);
     if (!c && !ids.length) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- isi awal dari tautan beranda; setelah itu tetap bisa diubah pembeli
     setCerita(c);
     setBahan(ids.map((id) => ({ id, persen: 10 })));
     setCara(ids.length ? "bahan" : "cerita");

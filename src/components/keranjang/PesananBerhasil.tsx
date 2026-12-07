@@ -29,6 +29,7 @@ export function PesananBerhasil({ o: baru, opsi, penerima }: { o: PesananBaru; o
       setGalat(pesanGalat(e, "Rincian pesanan belum bisa dimuat."));
     }
   }, [baru.id, penerima.telepon]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- memuat data dari API saat komponen tampil
   useEffect(() => { muat(); }, [muat]);
 
   const salin = () => navigator.clipboard?.writeText(baru.id).then(() => toast("Nomor pesanan disalin"), () => null);

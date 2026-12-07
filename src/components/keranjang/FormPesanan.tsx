@@ -39,6 +39,7 @@ export function FormPesanan({ items, opsi, mengirim, onKirim, bernomor = false }
 
   // Isi otomatis dari akun (bila sudah masuk)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- isian tetap bisa diubah pembeli, jadi tidak bisa diturunkan langsung dari data akun
     if (akun) setP((x) => ({ ...x, nama: x.nama || akun.nama, telepon: x.telepon || akun.telepon, alamat: x.alamat || akun.alamat || "" }));
   }, [akun]);
 

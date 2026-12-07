@@ -42,6 +42,7 @@ export function PesananSaya({ opsi, idPesanan }: { opsi: Opsi; idPesanan: string
       else setGalat(pesanGalat(e, "Pesanan belum bisa dimuat."));
     }
   }, [idPesanan]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- memuat data dari API saat komponen tampil
   useEffect(() => { muat(); }, [muat]);
 
   if (keluar)

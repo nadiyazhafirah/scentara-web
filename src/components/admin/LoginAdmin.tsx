@@ -1,5 +1,6 @@
 "use client";
 // Form masuk admin: username atau email admin + password (dari .env), atau Google (email harus ada di ADMIN_EMAIL).
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { pasangTombolGoogle } from "@/lib/client/google";
 import { api, pesanGalat } from "@/lib/client/api";
@@ -15,8 +16,11 @@ export function LoginAdmin({ onMasuk }: { onMasuk: () => void }) {
   const [adaGoogle, setAdaGoogle] = useState(false);
 
   const tempatGoogle = useRef<HTMLDivElement>(null);
+  // Simpan callback terbaru tanpa memasang ulang tombol Google setiap render
   const onMasukRef = useRef(onMasuk);
-  onMasukRef.current = onMasuk;
+  useEffect(() => {
+    onMasukRef.current = onMasuk;
+  }, [onMasuk]);
 
   // Tombol Google hanya muncul bila GOOGLE_CLIENT_ID dan ADMIN_EMAIL diisi di server
   useEffect(() => {
@@ -135,9 +139,9 @@ export function LoginAdmin({ onMasuk }: { onMasuk: () => void }) {
 
         <p className="mt-6 mb-0 border-t border-dashed border-garis pt-4 text-center text-xs text-redup">
           Bukan admin?{" "}
-          <a href="/" className="font-medium text-tinta">
+          <Link href="/" className="font-medium text-tinta">
             Kembali ke toko
-          </a>
+          </Link>
         </p>
       </section>
     </div>

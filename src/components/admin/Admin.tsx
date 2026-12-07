@@ -52,12 +52,14 @@ export function Admin({ opsi, sudahMasuk }: { opsi: Opsi; sudahMasuk: boolean })
 
   useEffect(() => {
     const h = location.hash.slice(1);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- data khusus browser, baru bisa dibaca setelah hydration
     if (TAB.some(([k]) => k === h)) setTab(h as Tab);
     const habis = () => setMasuk(false);
     window.addEventListener(EVENT_SESI_HABIS, habis);
     return () => window.removeEventListener(EVENT_SESI_HABIS, habis);
   }, []);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- memuat data dari API saat komponen tampil
     if (masuk) muat();
   }, [masuk, muat]);
 

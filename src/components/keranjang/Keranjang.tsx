@@ -33,6 +33,7 @@ export function Keranjang({ opsi }: { opsi: Opsi }) {
     if (!idBaru) return;
     try {
       const simpanan = JSON.parse(sessionStorage.getItem(KUNCI_BARU) || "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- data khusus browser, baru bisa dibaca setelah hydration
       if (simpanan?.o?.id === idBaru) setBerhasil(simpanan);
     } catch { /* abaikan */ }
   }, [idBaru]);

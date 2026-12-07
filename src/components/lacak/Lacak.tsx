@@ -35,6 +35,7 @@ export function Lacak({ opsi, idAwal }: { opsi: Opsi; idAwal: string }) {
   // Pesanan yang pernah dibuat di perangkat ini; bila ?id= cocok, langsung dicek
   useEffect(() => {
     const list = ambilPesananSaya();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- data khusus browser, baru bisa dibaca setelah hydration
     setSaya(list);
     if (!idAwal) return;
     const x = list.find((s) => s.id === idAwal);

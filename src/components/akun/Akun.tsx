@@ -53,6 +53,7 @@ export function Akun({ produk, jenis, hargaRacik, modeAwal, lanjut }: Props) {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- memuat data dari API saat komponen tampil
     muat();
     const h = location.hash.slice(1);
     if (BAGIAN.some(([k]) => k === h)) setBagian(h as Bagian);

@@ -26,6 +26,8 @@ export const useBeliSekarang = () => useNilaiLokal<ItemKeranjang[]>(KUNCI_BELI, 
 export function beliSekarang(item: Omit<ItemKeranjang, "key" | "qty"> & { qty?: number }) {
   const key = Date.now().toString(36) + Math.random().toString(16).slice(2);
   simpanBeliSekarang([{ ...item, key, qty: item.qty ?? 1 }]);
+  // Fungsi biasa (bukan komponen) jadi tidak bisa memakai useRouter; muat ulang penuh juga menjamin checkout membaca item terbaru
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   location.href = "/keranjang?beli=1";
 }
 
