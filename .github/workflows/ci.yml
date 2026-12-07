@@ -1,0 +1,24 @@
+# Pemeriksaan otomatis setiap push dan pull request: lint, pemeriksaan tipe, unit test, lalu build produksi.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  periksa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # Build tanpa rahasia: semua halaman dirender saat diminta, jadi tidak perlu koneksi Supabase
+      - run: npm run build

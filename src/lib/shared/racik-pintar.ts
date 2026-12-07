@@ -142,15 +142,29 @@ export function sesuaikanFormula(f: Formula, idArah: string): Formula {
       notes.push({ bahan: arah.tambah.bahan, persen: total * 0.1, lap: arah.tambah.lap, alasan: `Ditambahkan supaya racikan terasa ${arah.label.toLowerCase()}.` });
   }
 
-  // Normalkan ke 100, batasi satu bahan maksimal 45%, bulatkan 1 desimal
-  for (let i = 0; i < 3; i++) {
-    const total = notes.reduce((t, n) => t + n.persen, 0) || 1;
-    notes.forEach((n) => (n.persen = Math.min(MAKS_NOTE, (n.persen / total) * 100)));
+  // Normalkan ke 100 dengan satu bahan maksimal 45%: bahan yang melewati batas dipotong,
+  // kelebihannya dibagi ke bahan lain sesuai porsinya (diulang sampai tidak ada yang lewat).
+  // Bila bahannya terlalu sedikit untuk mencapai 100% di bawah batas, batas tidak dipakai.
+  const batas = notes.length * MAKS_NOTE >= 100 ? MAKS_NOTE : 100;
+  let bebas = notes;
+  let sisa = 100;
+  while (bebas.length) {
+    const jumlah = bebas.reduce((t, n) => t + n.persen, 0) || 1;
+    const lewat = bebas.filter((n) => (n.persen / jumlah) * sisa > batas);
+    if (!lewat.length) {
+      bebas.forEach((n) => (n.persen = (n.persen / jumlah) * sisa));
+      break;
+    }
+    lewat.forEach((n) => (n.persen = batas));
+    sisa -= batas * lewat.length;
+    bebas = bebas.filter((n) => !lewat.includes(n));
   }
+  // Bulatkan 1 desimal; selisih pembulatan masuk ke bahan terbesar yang masih di bawah batas
   notes.forEach((n) => (n.persen = Math.round(n.persen * 10) / 10));
   const selisih = Math.round((100 - notes.reduce((t, n) => t + n.persen, 0)) * 10) / 10;
   if (selisih) {
-    const terbesar = notes.reduce((a, b) => (b.persen > a.persen ? b : a));
+    const calon = notes.filter((n) => n.persen + selisih <= batas);
+    const terbesar = (calon.length ? calon : notes).reduce((a, b) => (b.persen > a.persen ? b : a));
     terbesar.persen = Math.round((terbesar.persen + selisih) * 10) / 10;
   }
 
