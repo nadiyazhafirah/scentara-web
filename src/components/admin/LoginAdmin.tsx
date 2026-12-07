@@ -5,6 +5,7 @@ import { pasangTombolGoogle } from "@/lib/client/google";
 import { pesanGalat } from "@/lib/client/api";
 import { apiAdmin } from "./api-admin";
 import { InputIkon } from "@/components/umum/InputIkon";
+import { Logo } from "@/components/umum/Logo";
 
 export function LoginAdmin({ onMasuk }: { onMasuk: () => void }) {
   const [username, setUsername] = useState("");
@@ -87,25 +88,25 @@ export function LoginAdmin({ onMasuk }: { onMasuk: () => void }) {
   }
 
   return (
-    <section className="panel mx-auto mt-6 max-w-100px">
-      <h1 className="mb-1">Masuk Admin</h1>
-      <p className="hint mt-0">
-        Khusus penjual Scentara untuk mengelola pesanan dan katalog.
-      </p>
-      <div
-        className={
-          adaGoogle ? "mt-4 flex min-h-11 justify-center" : "h-0 overflow-hidden"
-        }
-      >
-        <div ref={tempatGoogle} className="w-full [&>div]:mx-auto" />
-      </div>
-      {adaGoogle && (
-        <p className="my-3 flex items-center gap-3 text-xs text-redup before:h-px before:flex-1 before:bg-garis after:h-px after:flex-1 after:bg-garis">
-          atau
+    <div className="grid min-h-[calc(100svh-62px-5rem)] place-items-center md:min-h-[calc(100svh-72px-5rem)]">
+    <section className="panel w-full max-w-[420px] animate-naik px-6 py-8 sm:px-8 sm:py-9" aria-labelledby="judulLoginAdmin">
+      <div className="mb-6 grid justify-items-center text-center">
+        <span className="mb-4 grid size-16 place-items-center rounded-full bg-panel shadow-[inset_0_0_0_1px_var(--color-garis)]">
+          <Logo ukuran={38} />
+        </span>
+        <span className="mb-2 rounded-full bg-tinta px-2.5 py-0.5 text-[0.65rem] font-medium tracking-[0.08em] text-white uppercase">
+          Panel Admin
+        </span>
+        <h1 id="judulLoginAdmin" className="m-0 font-serif text-[1.75rem] leading-tight">
+          Masuk Admin
+        </h1>
+        <p className="hint mx-auto mt-1.5 mb-0 max-w-[30ch]">
+          Khusus penjual Scentara untuk mengelola pesanan dan katalog.
         </p>
-      )}
+      </div>
+
       <form
-        className={`${adaGoogle ? "" : "mt-4 "}grid gap-3.5`}
+        className="grid gap-4"
         onSubmit={submit}
         suppressHydrationWarning
       >
@@ -140,10 +141,28 @@ export function LoginAdmin({ onMasuk }: { onMasuk: () => void }) {
             {galat}
           </p>
         )}
-        <button className="btn w-full" disabled={kirim} suppressHydrationWarning>
+        <button className="btn mt-1 w-full" disabled={kirim} suppressHydrationWarning>
           {kirim ? "Memeriksa…" : "Masuk"}
         </button>
       </form>
+
+      {/* Tombol Google di bawah form; tetap dirender (tersembunyi) supaya lebarnya bisa diukur */}
+      {adaGoogle && (
+        <p className="my-5 flex items-center gap-3 text-xs text-redup before:h-px before:flex-1 before:bg-garis after:h-px after:flex-1 after:bg-garis">
+          atau
+        </p>
+      )}
+      <div className={adaGoogle ? "flex min-h-11 justify-center" : "h-0 overflow-hidden"}>
+        <div ref={tempatGoogle} className="w-full [&>div]:mx-auto" />
+      </div>
+
+      <p className="mt-6 mb-0 border-t border-dashed border-garis pt-4 text-center text-xs text-redup">
+        Bukan admin?{" "}
+        <a href="/" className="font-medium text-tinta">
+          Kembali ke toko
+        </a>
+      </p>
     </section>
+    </div>
   );
 }
