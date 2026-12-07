@@ -4,7 +4,7 @@ import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import type { BahanBersih } from "@/lib/shared/opsi";
 import { PERTANYAAN, type HasilKuis, type JawabanKuis } from "@/lib/shared/kuis";
-import type { Bahan, Formula, Gender, Jenis, Produk, SumberAI } from "@/lib/shared/types";
+import type { Formula, Gender, Jenis, Produk, SumberAI } from "@/lib/shared/types";
 import { env, pakaiAI, penyediaAI } from "./env";
 import { formulaLokal } from "./formula-lokal";
 

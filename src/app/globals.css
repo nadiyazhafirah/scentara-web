@@ -37,13 +37,6 @@
   @keyframes melayang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   @keyframes denyut { 50% { transform: scale(1.35); } }
   @keyframes kilauTeks { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
-  @keyframes jatuh {
-    0% { transform: translate(0, -40px) rotate(0deg) rotateX(0deg); opacity: 0; }
-    10% { opacity: 0.85; }
-    50% { transform: translate(var(--geser), 50vh) rotate(200deg) rotateX(140deg); }
-    90% { opacity: 0.75; }
-    100% { transform: translate(calc(var(--geser) * -0.4), 105vh) rotate(420deg) rotateX(300deg); opacity: 0; }
-  }
 }
 
 /* ---------- Dasar ---------- */
@@ -149,14 +142,6 @@
   .botol-img { @apply block size-full object-contain; }
   .botol-img:not([data-nyata]) { @apply p-[10%]; }
 
-  /* Kelopak bunga jatuh di hero */
-  .kelopak {
-    position: absolute; top: -40px; left: var(--x); width: var(--w); height: calc(var(--w) * 1.25);
-    border-radius: 80% 10% 80% 10%;
-    background: radial-gradient(120% 90% at 20% 15%, #fff 0%, var(--c1) 45%, var(--c2) 100%);
-    opacity: 0.8; box-shadow: inset -2px -3px 6px rgba(150, 60, 110, 0.18); filter: blur(var(--blur, 0px));
-    animation: jatuh var(--durasi) linear var(--tunda) infinite;
-  }
 
   /* Penggeser kadar bahan memakai warna bahan */
   .rentang { @apply w-full border-0 bg-transparent p-0; accent-color: var(--warna, var(--color-tinta)); }
@@ -174,7 +159,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .kelopak { display: none; }
   .teks-kilau { background: none; color: inherit; }
 }
 

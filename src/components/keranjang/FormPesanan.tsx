@@ -6,6 +6,7 @@ import { useInfoAkun } from "@/lib/client/akun";
 import { rupiah } from "@/lib/shared/format";
 import { bagiSubtotal, hitungTagihan } from "@/lib/shared/pembayaran";
 import { opsiOngkir } from "@/lib/shared/pengiriman";
+import { HARGA_SAMPEL } from "@/lib/shared/racik-pintar";
 import type { ItemKeranjang, Opsi, Pelanggan } from "@/lib/shared/types";
 import { PilihanKartu } from "./PilihanKartu";
 
@@ -34,6 +35,7 @@ export function FormPesanan({ items, opsi, mengirim, onKirim, bernomor = false }
   const [wilayah, setWilayah] = useState("");
   const [layananPilih, setLayanan] = useState("reguler");
   const [metode, setMetode] = useState("transfer");
+  const [kodeSampel, setKodeSampel] = useState("");
 
   // Isi otomatis dari akun (bila sudah masuk)
   useEffect(() => {
@@ -42,6 +44,8 @@ export function FormPesanan({ items, opsi, mengirim, onKirim, bernomor = false }
 
   const bagian = bagiSubtotal(items);
   const adaCustom = bagian.custom > 0;
+  // Kode sampel hanya berlaku untuk botol racikan penuh (bukan paket sampel lagi)
+  const bisaKodeSampel = items.some((i) => i.tipe === "custom" && i.paket !== "sampel");
   // COD (bila diaktifkan lagi) hanya untuk pesanan dengan racikan custom
   const codMati = (id: string) => id === "cod" && !adaCustom;
   const metodeAktif = codMati(metode) ? "transfer" : metode;
@@ -59,7 +63,7 @@ export function FormPesanan({ items, opsi, mengirim, onKirim, bernomor = false }
   const pemisah = bernomor ? "mt-6 border-t border-garis pt-5" : "";
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onKirim({ pelanggan: p, ekspedisi, wilayah, layanan: layanan?.id ?? "", metodeBayar: metodeAktif }); }}>
+    <form onSubmit={(e) => { e.preventDefault(); onKirim({ pelanggan: p, ekspedisi, wilayah, layanan: layanan?.id ?? "", metodeBayar: metodeAktif, kodeSampel: bisaKodeSampel ? kodeSampel.trim() : "" }); }}>
       {bernomor && <JudulBagian no={1}>Data penerima</JudulBagian>}
       <p className="hint mt-0">
         {akun ? <>Masuk sebagai <b>{akun.nama}</b>. Pesanan ini akan tersimpan di <Link href="/akun">akunmu</Link>.</>
@@ -114,6 +118,15 @@ export function FormPesanan({ items, opsi, mengirim, onKirim, bernomor = false }
           );
         })}
       </fieldset>
+
+      {bisaKodeSampel && (
+        <div className="mb-4">
+          <label htmlFor="kodeSampel">Kode paket sampel <span className="hint">(opsional)</span></label>
+          <input id="kodeSampel" maxLength={40} autoComplete="off" placeholder="Nomor pesanan sampel, mis. ORD-…"
+            value={kodeSampel} onChange={(e) => setKodeSampel(e.target.value)} />
+          <span className="hint">Sudah membayar paket sampel? Masukkan nomor pesanannya untuk potongan hingga {rupiah(HARGA_SAMPEL)}. Potongan dihitung saat pesanan dibuat.</span>
+        </div>
+      )}
 
       {bernomor && <h3 className={`mb-2 text-base ${pemisah}`}>Ringkasan pembayaran</h3>}
       <table className="w-full border-collapse text-sm tabular-nums">

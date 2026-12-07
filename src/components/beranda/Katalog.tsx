@@ -9,9 +9,6 @@ import { KartuProduk } from "@/components/umum/KartuProduk";
 export const FILTER = ["Semua", "Favorit", "Terlaris", "Baru", "Unisex", "Wanita", "Pria"] as const;
 export type Filter = (typeof FILTER)[number];
 
-/** Pilih filter dari luar komponen (tombol "lihat semua" di baris Terlaris/Baru). */
-export const pilihFilter = (f: Filter) => window.dispatchEvent(new CustomEvent("aromakita-filter", { detail: f }));
-
 export function Katalog({ produk, awal = "Semua" }: { produk: ProdukPublik[]; awal?: Filter }) {
   const fav = useFavorit();
   const [aktif, setAktif] = useState<Filter>(awal);
@@ -23,13 +20,10 @@ export function Katalog({ produk, awal = "Semua" }: { produk: ProdukPublik[]; aw
       setAktif("Favorit");
       document.getElementById("katalog")?.scrollIntoView();
     };
-    const dariTombol = (e: Event) => setAktif((e as CustomEvent<Filter>).detail);
     dariHash();
     window.addEventListener("hashchange", dariHash);
-    window.addEventListener("aromakita-filter", dariTombol);
     return () => {
       window.removeEventListener("hashchange", dariHash);
-      window.removeEventListener("aromakita-filter", dariTombol);
     };
   }, []);
 

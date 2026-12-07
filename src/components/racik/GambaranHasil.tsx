@@ -16,8 +16,10 @@ function Meter({ label, teks, nilai, warna }: { label: string; teks: string; nil
   );
 }
 
-export function GambaranHasil({ f, ringkas }: { f: Formula; ringkas?: boolean }) {
+export function GambaranHasil({ f }: { f: Formula }) {
   const g = gambaranHasil(f);
+  // Karakter dengan porsi di bawah 2% tidak ditampilkan
+  const profil = g.profil.filter(([, v]) => v > 0.02);
   return (
     <section aria-label="Gambaran hasil" className="mt-3 rounded-[14px] bg-[#f9f5fc] px-3.5 py-3">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
@@ -26,13 +28,13 @@ export function GambaranHasil({ f, ringkas }: { f: Formula; ringkas?: boolean })
       </div>
       {/* Satu batang bertumpuk: porsi tiap karakter */}
       <div className="flex h-3 overflow-hidden rounded-full bg-black/5" role="img"
-        aria-label={g.profil.filter(([, v]) => v > 0.02).map(([k, v]) => `${NAMA_KARAKTER[k]} ${Math.round(v * 100)}%`).join(", ")}>
-        {g.profil.filter(([, v]) => v > 0.02).map(([k, v]) => (
+        aria-label={profil.map(([k, v]) => `${NAMA_KARAKTER[k]} ${Math.round(v * 100)}%`).join(", ")}>
+        {profil.map(([k, v]) => (
           <i key={k} className="block h-full transition-[width] duration-500" style={{ width: `${v * 100}%`, background: WARNA_KARAKTER[k] }} />
         ))}
       </div>
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-redup">
-        {g.profil.filter(([, v]) => v > 0.02).map(([k, v]) => (
+        {profil.map(([k, v]) => (
           <span key={k} className="inline-flex items-center gap-1.5">
             <span className="size-2 rounded-full" style={{ background: WARNA_KARAKTER[k] }} />{NAMA_KARAKTER[k]} <b className="font-semibold text-tinta tabular-nums">{Math.round(v * 100)}%</b>
           </span>

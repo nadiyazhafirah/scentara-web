@@ -60,7 +60,7 @@ export function TampilanFormula({ f, sumber, ringkas, pilihanmu }: Props) {
         <LapisanNote judul="Heart" sub="inti aroma" list={f.heart_notes} lap="heart" ringkas={ringkas} pilihanmu={pilihanmu} />
         <LapisanNote judul="Base" sub="jejak akhir" list={f.base_notes} lap="base" ringkas={ringkas} pilihanmu={pilihanmu} />
       </div>
-      <GambaranHasil f={f} ringkas={ringkas} />
+      <GambaranHasil f={f} />
     </>
   );
 }

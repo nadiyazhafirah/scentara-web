@@ -7,6 +7,7 @@ import { GalatApi, api, pesanGalat } from "@/lib/client/api";
 import { tambahKeKeranjang } from "@/lib/client/keranjang";
 import { toast } from "@/lib/client/toast";
 import { hitungHarga } from "@/lib/shared/opsi";
+import { HARGA_SAMPEL, ISI_SAMPEL_ML, sesuaikanFormula, varianSampel } from "@/lib/shared/racik-pintar";
 import type { BahanDipilih, Formula, Gender, ItemKeranjang, Opsi, SumberAI } from "@/lib/shared/types";
 import { Blok } from "./Blok";
 import { GENDER, WARNA_KACA, WARNA_TUTUP, lapisanCairan, type BotolRacik } from "./data-racik";
@@ -15,7 +16,9 @@ import { LangkahRingkasan } from "./LangkahRingkasan";
 import { PilihBahan } from "./PilihBahan";
 import { PilihJenis } from "./PilihJenis";
 import { Pratinjau } from "./Pratinjau";
+import { PaketSampel } from "./PaketSampel";
 import { PilihCara, type CaraRacik } from "./PilihCara";
+import { SesuaikanFormula } from "./SesuaikanFormula";
 import { Stepper } from "./Stepper";
 import { TampilanFormula } from "./TampilanFormula";
 
@@ -39,6 +42,8 @@ export function Racik({ opsi }: { opsi: Opsi }) {
   const [gender, setGender] = useState<Gender>("unisex");
   const [hindari, setHindari] = useState("");
   const [hasil, setHasil] = useState<HasilAI | null>(null);
+  // Formula sebelum tiap penyesuaian "lebih manis/segar/..." (untuk Urungkan dan Kembali ke awal)
+  const [riwayat, setRiwayat] = useState<Formula[]>([]);
   const [isiDariFormula, setIsiDariFormula] = useState(false);
   // true bila bahan/kadar diubah setelah formula disusun: formula harus disusun ulang dulu
   const [formulaUsang, setFormulaUsang] = useState(false);
@@ -138,6 +143,7 @@ export function Racik({ opsi }: { opsi: Opsi }) {
     try {
       const r = await api<HasilAI>("/api/ai/formula", "POST", { cerita, bahan, konsentrasi, gender, hindari });
       setHasil(r);
+      setRiwayat([]);
       setIsiDariFormula(true);
       setFormulaUsang(false);
       setTimeout(() => kotakHasil.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
@@ -147,6 +153,17 @@ export function Racik({ opsi }: { opsi: Opsi }) {
       setMeracik(false);
     }
   }
+
+  const sesuaikan = (idArah: string) => {
+    if (!hasil) return;
+    setRiwayat((r) => [...r, hasil.formula]);
+    setHasil({ ...hasil, formula: sesuaikanFormula(hasil.formula, idArah) });
+  };
+  const kembalikan = (keAwal: boolean) => {
+    if (!hasil || !riwayat.length) return;
+    setHasil({ ...hasil, formula: keAwal ? riwayat[0] : riwayat[riwayat.length - 1] });
+    setRiwayat(keAwal ? [] : riwayat.slice(0, -1));
+  };
 
   const pergi = (n: number) => {
     if (n > 1 && !formula) return toast("Racik aromanya dulu di langkah 1");
@@ -169,6 +186,15 @@ export function Racik({ opsi }: { opsi: Opsi }) {
     formula: formula!, cerita: cerita.trim(),
     bahan: bahan.map((b) => ({ ...b, nama: namaBahan(b.id), kadar: b.persen + "%" })),
   });
+
+  // Paket sampel: 3 botol kecil (versi utama + dua arah pilihan); harga final dihitung server
+  function pesanSampel(arah: [string, string]) {
+    if (!formula) return;
+    const item = itemCustom();
+    tambahKeKeranjang({ ...item, paket: "sampel", nama: `Sampel ${item.nama}`, ukuran: ISI_SAMPEL_ML, harga: HARGA_SAMPEL, qty: 1,
+      varian: varianSampel(formula, arah) });
+    setTimeout(() => router.push("/keranjang"), 700);
+  }
 
   async function simpanKeAkun() {
     if (!sudahMasuk()) return toast("Masuk ke akunmu dulu untuk menyimpan racikan");
@@ -239,6 +265,10 @@ export function Racik({ opsi }: { opsi: Opsi }) {
                   <div className={formulaUsang ? "opacity-55" : ""}>
                     <TampilanFormula f={hasil.formula} sumber={hasil.sumber} pilihanmu={pilihanmu} />
                   </div>
+                  {!formulaUsang && (
+                    <SesuaikanFormula penyesuaian={hasil.formula.penyesuaian ?? []} bisaUrung={riwayat.length > 0}
+                      onArah={sesuaikan} onUrung={() => kembalikan(false)} onAwal={() => kembalikan(true)} />
+                  )}
                   <div className="mt-[18px] flex flex-wrap justify-end gap-2.5">
                     {cara === "cerita" && (
                       <button type="button" className="btn btn-ghost flex-1 md:flex-none" onClick={ubahDariFormula}>Ubah bahan &amp; kadar</button>
@@ -282,6 +312,7 @@ export function Racik({ opsi }: { opsi: Opsi }) {
                   Masukkan ke keranjang
                 </button>
               </div>
+              <PaketSampel onPesan={pesanSampel} />
             </>
           )}
         </div>

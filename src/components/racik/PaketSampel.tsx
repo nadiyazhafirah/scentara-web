@@ -11,7 +11,6 @@ interface Props {
 export function PaketSampel({ onPesan }: Props) {
   const [arah, setArah] = useState<[string, string]>(["manis", "segar"]);
   const pilih = (i: 0 | 1, id: string) => setArah((a) => (i === 0 ? [id, a[1] === id ? a[0] : a[1]] : [a[0] === id ? a[1] : a[0], id]));
-  const pilihan = ARAH;
   return (
     <section aria-labelledby="judulSampel" className="mt-4 overflow-hidden rounded-[16px] bg-gradient-to-br from-[#f6eefc] to-[#fdeef3] px-4 py-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -36,7 +35,7 @@ export function PaketSampel({ onPesan }: Props) {
             <b className="block text-[0.72rem] font-semibold text-redup uppercase">Sampel {i + 2}</b>
             <select value={arah[i]} onChange={(e) => pilih(i, e.target.value)}
               className="mt-0.5 w-full! rounded-lg! border-garis! bg-white! px-2! py-1! text-sm!">
-              {pilihan.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
+              {ARAH.map((a) => <option key={a.id} value={a.id}>{a.label}</option>)}
             </select>
           </label>
         ))}
